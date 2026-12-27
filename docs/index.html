@@ -4,7 +4,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>html,body,#c{height:100%;margin:0}</style></head><body><div id="c"></div><script>
 // À MODIFIER : votre compte et votre dépôt
-const DEPOT = "compte/depot";
+const DEPOT = "LaRueEnPartage/Qualite-pistes";
 const carte = L.map("c").setView([46.6, 2.4], 6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "© OpenStreetMap"}).addTo(carte);
 const couleur = m => m < 1 ? "green" : m < 2.5 ? "orange" : "red";
