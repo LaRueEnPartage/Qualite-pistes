@@ -7,7 +7,7 @@
 const DEPOT = "LaRueEnPartage/Qualite-pistes";
 const carte = L.map("c").setView([46.6, 2.4], 6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "© OpenStreetMap"}).addTo(carte);
-const couleur = m => m < 1 ? "green" : m < 2.5 ? "orange" : "red";
+const couleur = m => m < 1 ? "green" : m < 6 ? "orange" : "red";
 const tout = L.featureGroup().addTo(carte);
 (async () => {
   const fichiers = await (await fetch(`https://api.github.com/repos/${DEPOT}/contents/docs/data`)).json();
