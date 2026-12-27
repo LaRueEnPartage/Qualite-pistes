@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>État des pistes cyclables</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html,body,#c{height:100%;margin:0}</style></head><body><div id="c"></div><script>
+// À MODIFIER : votre compte et votre dépôt
+const DEPOT = "compte/depot";
+const carte = L.map("c").setView([46.6, 2.4], 6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "© OpenStreetMap"}).addTo(carte);
+const couleur = m => m < 1 ? "green" : m < 2.5 ? "orange" : "red";
+const tout = L.featureGroup().addTo(carte);
+(async () => {
+  const fichiers = await (await fetch(`https://api.github.com/repos/${DEPOT}/contents/docs/data`)).json();
+  for (const f of fichiers.filter(f => f.name.endsWith(".geojson"))) {
+    const g = await (await fetch(f.download_url)).json();
+    L.geoJSON(g, {
+      style: t => ({color: couleur(t.properties.acc_moy), weight: 6}),
+      onEachFeature: (t, l) => { const p = t.properties;
+        l.bindPopup(`Moyenne ${p.acc_moy.toFixed(2)} m/s²<br>Pic ${p.acc_pic.toFixed(2)} m/s²<br>${p.vitesse_kmh.toFixed(0)} km/h`); }
+    }).addTo(tout);
+  }
+  if (tout.getLayers().length) carte.fitBounds(tout.getBounds());
+})();
+</script></body></html>
