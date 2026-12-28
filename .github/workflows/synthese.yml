@@ -1,0 +1,29 @@
+name: Synthese
+on:
+  push:
+    paths: ["docs/data/**", "scripts/synthese.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: synthese
+jobs:
+  synthese:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
+      - run: python3 scripts/synthese.py
+      - name: Enregistrer et republier la page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add docs/synthese.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "Mise à jour de la synthèse"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
