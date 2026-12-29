@@ -37,7 +37,7 @@ for fichier in sorted(glob.glob("docs/data/*.geojson")):
         proche["pic"] = (proche["pic"] * n + p["acc_pic"]) / (n + 1)
         proche["n"] = n + 1
         proche["pic_max"] = max(proche["pic_max"], p["acc_pic"])
-        proche["passages"].add(fichier)
+        proche["passages"].add((p["id_utilisateur"], p["date"][:13]))
         proche["qui"].add(p["id_utilisateur"])
         proche["date"] = max(proche["date"], p["date"])
 
