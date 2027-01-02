@@ -10,7 +10,7 @@
 Vert ≤ <input id="min" type="number" step="0.5"> Rouge ≥ <input id="max" type="number" step="0.5"> m/s²<div id="d"></div></div>
 <script>
 const $ = id => document.getElementById(id);
-const bornes = {acc_moy: [2, 7], acc_pic: [5, 25], pic_max: [5, 25]};
+const bornes = {acc_moy: [2, 5], acc_pic: [3, 10], pic_max: [7, 15]};
 try { Object.assign(bornes, JSON.parse(localStorage.getItem("bornes"))); } catch (e) {}
 const carte = L.map("c").setView([45, -0.68], 12);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 21, attribution: "© OpenStreetMap"}).addTo(carte);
