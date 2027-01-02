@@ -17,7 +17,7 @@ dialog{max-width:420px;border:0;border-radius:8px;font:14px sans-serif}td{paddin
 <script>
 const $ = id => document.getElementById(id);
 const bornes = {acc_moy: [2, 5], acc_pic: [3, 10], pic_max: [7, 15]};
-try { Object.assign(bornes, JSON.parse(localStorage.getItem("bornes"))); } catch (e) {}
+try { Object.assign(bornes, JSON.parse(localStorage.getItem("bornes2"))); } catch (e) {}
 const carte = L.map("c").setView([45, -0.68], 12);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 21, attribution: "© OpenStreetMap"}).addTo(carte);
 let couche;
@@ -32,7 +32,7 @@ $("min").onchange = $("max").onchange = () => {
   const min = parseFloat($("min").value), max = parseFloat($("max").value);
   if (max > min) {
     bornes[$("mode").value] = [min, max];
-    try { localStorage.setItem("bornes", JSON.stringify(bornes)); } catch (e) {}
+    try { localStorage.setItem("bornes2", JSON.stringify(bornes)); } catch (e) {}
   }
   afficher();
 };
