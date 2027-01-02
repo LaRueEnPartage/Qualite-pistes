@@ -8,6 +8,12 @@
 <body><div id="c"></div>
 <div id="p"><select id="mode"><option value="acc_moy">Valeur moyenne</option><option value="acc_pic">Pic moyen</option><option value="pic_max">Pic maximal</option></select><br>
 Vert ≤ <input id="min" type="number" step="0.5"> Rouge ≥ <input id="max" type="number" step="0.5"> m/s²<div id="d"></div></div>
+<style>#i{position:fixed;bottom:24px;left:10px;z-index:1000;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#14213D;font:bold 20px serif;box-shadow:0 1px 5px #0006;cursor:pointer}
+dialog{max-width:420px;border:0;border-radius:8px;font:14px sans-serif}td{padding:3px 8px;border-bottom:1px solid #ddd}</style>
+<button id="i" title="Barème" aria-label="Barème" onclick="document.getElementById('bareme').showModal()">i</button>
+<dialog id="bareme"><p>Ordres de grandeur indicatifs, à environ 20 km/h. Ils varient selon le vélo et le support.</p>
+<h3>Pics (choc isolé)</h3><table><tr><td>2 m/s²</td><td>petit joint, marquage épais</td></tr><tr><td>5 m/s²</td><td>raccord d’enrobé, petite fissure</td></tr><tr><td>10 m/s²</td><td>petite branche, ressaut de 1 à 2 cm</td></tr><tr><td>15 m/s²</td><td>bordure mal raccordée, racine</td></tr><tr><td>20 m/s²</td><td>nid-de-poule marqué</td></tr><tr><td>30 m/s² et plus</td><td>bordure ou trou franc</td></tr></table><h3>Moyennes (confort)</h3><table><tr><td>moins de 1</td><td>enrobé neuf</td></tr><tr><td>1 à 2</td><td>enrobé en bon état</td></tr><tr><td>2 à 4</td><td>enrobé usé, stabilisé</td></tr><tr><td>4 à 7</td><td>chemin caillouteux, pavés réguliers</td></tr><tr><td>plus de 7</td><td>gros pavés, chemin très dégradé</td></tr></table>
+<form method="dialog"><p><button>Fermer</button></p></form></dialog>
 <script>
 const $ = id => document.getElementById(id);
 const bornes = {acc_moy: [2, 5], acc_pic: [3, 10], pic_max: [7, 15]};
